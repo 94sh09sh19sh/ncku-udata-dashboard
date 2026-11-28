@@ -1,0 +1,76 @@
+# Tableau Public 儀表板製作步驟
+
+## 摘要
+- 用 Tableau Public 網頁版（免安裝、免費），預估 1.5–2 小時。
+- 資料：上傳 `data/tableau/ncku_dashboard.xlsx`，用到「各校年度摘要」「成大系所學生數」兩張工作表。
+- 做 5 張工作表：KPI、學制趨勢、學生與教師指數、研究型大學比較、學科領域分布；再組成 1 個儀表板。
+- 目標樣子參考 `docs/preview.png`。
+- 介面以英文版為準，括號內是中文版名稱。
+- 發布後把網址貼回 README 開頭那一條。
+
+## 0. 準備
+1. 到 public.tableau.com 註冊或登入。
+2. 右上角頭像 → Create a Viz（建立視覺效果），進入網頁編寫畫面。
+3. Connect to Data → Upload from computer → 選 `ncku_dashboard.xlsx`。
+4. 把「各校年度摘要」拖到畫布。
+5. 欄位型別檢查：
+   - 「學年度」放在 Dimension 區；做折線圖時切成 Continuous（連續），做篩選器時用 Discrete（離散）。
+   - 「學校代碼」「科系代碼」要是字串，不是數字（數字會吃掉開頭的 0）。
+6. 左上 Data（資料）→ New Data Source（新資料來源），再上傳同一個 xlsx，這次拖「成大系所學生數」。
+
+## 1. KPI 卡（工作表名「KPI」）
+- 資料來源：各校年度摘要。
+- Filters：是否成大＝True；學年度＝113（右鍵 Show Filter，改成 Single Value 下拉）。
+- 把「學生數」「全國學生數排名」「研究生占比」「學生數每位專任教師」拖到 Text（文字）。
+- Text 編輯成 4 行大字，例如「學生數 23,381｜全國第 4」。
+- 研究生占比：右鍵 Format → Number → Percentage，小數 1 位。
+
+## 2. 學制趨勢（工作表名「學制趨勢」）
+- Filters：是否成大＝True。
+- Columns：學年度（連續）。
+- Rows：Measure Values；Measure Names 篩選只留「大學部及專科學生數」「研究生數」。
+- Color：Measure Names。
+- Marks 選 Line，開啟 Label → Line Ends，只標最後一點。
+
+## 3. 學生與教師指數（工作表名「學生與教師指數」）
+- Filters：是否成大＝True。
+- Columns：學年度（連續）；Rows：Measure Values，Measure Names 只留「學生數」「專任教師數」。不要用 Dual Axis（兩個 Y 軸容易誤導）。
+- 在 Measure Values 上右鍵 → Quick Table Calculation → Percent Difference（差異百分比），再 Edit Table Calculation 設定 Relative to：First。
+- 加 Reference Line：常數 0，虛線。
+- 標題：「學生變多、專任教師變少（相對 103 學年）」。
+
+## 4. 研究型大學比較（工作表名「研究型大學比較」）
+- Filters：比較組＝True；學年度＝113（和 KPI 共用同一個篩選器：右鍵 Apply to Worksheets → Selected，勾 KPI 和這張）。
+- Rows：學校簡稱；Columns：AVG(學生數每位專任教師)。
+- 排序：由大到小。
+- Color：是否成大（True 藍、False 灰）。
+- 開啟 Label，數值顯示到小數 1 位。
+- Tooltip 加學生數、專任教師數。
+
+## 5. 學科領域分布（工作表名「學科領域」）
+- 資料來源：成大系所學生數。
+- Filters：學年度（106–113，Single Value 下拉，預設 113）。
+- Rows：領域；Columns：SUM(學生數)，由大到小排序。
+- 建立階層：在「領域」上右鍵 → Hierarchy → Create Hierarchy，把「系所名稱」拖進去，就能點 ＋ 展開系所。
+- Tooltip 加 SUM(男)、SUM(女)。
+
+## 6. 組儀表板
+1. 下方 New Dashboard（新儀表板），Size 選 Fixed 1200 × 900。
+2. 版面：
+   - 最上面：標題文字「成大校務公開資料儀表板（103–113 學年）」。
+   - 第二列：KPI。
+   - 中間 2 欄：學制趨勢｜學生與教師指數。
+   - 下方 2 欄：研究型大學比較｜學科領域。
+   - 最下面：文字「資料來源：教育部統計處大專校院校別／科系別公開資料。陽明交大、清大以合併後學校計算。」
+3. 學年度篩選器放右上角。
+4. 加互動（加分）：Dashboard → Actions → Add Action → Highlight，來源「研究型大學比較」，滑過學校時其他圖同步亮起。
+
+## 7. 發布
+1. 右上 Publish As（發布為），名稱「成大校務公開資料儀表板」。
+2. 發布後在 Tableau Public 頁面確認 Show Viz on Profile 是開啟的。
+3. 複製網址，貼到 README 和履歷。
+
+## 常見卡點
+- 中文欄位亂碼：xlsx 不會；若改上傳 CSV，本專案輸出的是 `utf-8-sig`，正常可讀。
+- 篩選器無法同時作用在兩個資料來源：兩個來源都有「學年度」欄，在 Data → Edit Blend Relationships 確認用「學年度」對應；網頁版不行的話，兩張圖各放一個篩選器。
+- 研究生占比顯示成 0.48：Format 改成 Percentage。
