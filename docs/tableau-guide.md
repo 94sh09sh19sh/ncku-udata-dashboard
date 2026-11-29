@@ -40,7 +40,8 @@
 - 在 Marks 下方「Measure Values」區的每個 SUM 膠囊上右鍵 → Quick Table Calculation → Percent Difference（差異百分比）；再右鍵 → Edit Table Calculation，Compute Using 選 Table (across)，Relative to 選 First。兩個膠囊都要做。
 - 加 0 基準線：左上切到 Analytics 分頁（不是上方選單的 Analysis），把 Summarize 下的 Constant Line 拖到圖上、放進 Table，輸入 0；再點線 → Format 改虛線。
 - 線尾標籤改百分比：右鍵 Measure Values 區的兩個 SUM 膠囊 → Format → Numbers → Percentage，小數 1 位。
-- Y 軸顯示成 -0.02：網頁版軸的右鍵選單沒有 Format。格式面板有 Axis 分頁就在那裡改 Percentage；沒有的話右鍵 Y 軸取消勾 Show Header，靠線尾標籤和 0 基準線讀圖。
+- Y 軸顯示成 -0.02：網頁版軸的右鍵選單沒有 Format。改不了刻度格式，就右鍵 Y 軸 → Edit Axis，Title 改成「相對 103 學年變化（0.02＝2%）」。不建議隱藏 Y 軸（取消 Show Header），沒刻度很難讀；誤隱藏時右鍵 Rows 的 Measure Values 膠囊勾回 Show Header。
+- 線條突然變淡：有東西被選取，點圖的空白處取消選取。
 - 0 基準線旁出現「0.0000」：右鍵該線 → Edit Reference Line → Label 選 None。
 - 標題：「學生變多、專任教師變少（相對 103 學年）」。
 
