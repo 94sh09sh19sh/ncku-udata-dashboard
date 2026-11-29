@@ -13,9 +13,10 @@
 2. 上方導覽列 Create ▾（建立）→ Web Authoring（網頁編寫，有的版本叫 Create a Viz），進入網頁編寫畫面。右上頭像選單只有 My Profile／Settings／Sign Out，沒有這個入口。
 3. Connect to Data → Upload from computer → 選 `ncku_dashboard.xlsx`。
 4. 把「各校年度摘要」拖到畫布。
-5. 欄位型別檢查：
-   - 「學年度」放在 Dimension 區；做折線圖時切成 Continuous（連續），做篩選器時用 Discrete（離散）。
-   - 「學校代碼」「科系代碼」要是字串，不是數字（數字會吃掉開頭的 0）。
+5. 欄位型別檢查（在資料來源頁的 Fields 表看 Type 欄圖示：`#`＝數字、`Abc`＝字串、`T|F`＝布林）：
+   - 「學校代碼」「科系代碼」要是 `Abc`；若是 `#`，點圖示改成 String（數字會吃掉開頭的 0）。
+   - 「學年度」維持 `#`。點下方 Sheet 1 進工作表後，若它出現在左欄分隔線下方（Measures 區），右鍵 → Convert to Dimension。
+   - 連續／離散不用現在設，之後拖到 Columns 時再右鍵切：折線圖用 Continuous（綠色膠囊），篩選器用 Discrete（藍色膠囊）。
 6. 左上 Data（資料）→ New Data Source（新資料來源），再上傳同一個 xlsx，這次拖「成大系所學生數」。
 
 ## 1. KPI 卡（工作表名「KPI」）
