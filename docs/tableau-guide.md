@@ -10,7 +10,7 @@
 
 ## 0. 準備
 1. 到 public.tableau.com 註冊或登入。
-2. 右上角頭像 → Create a Viz（建立視覺效果），進入網頁編寫畫面。
+2. 上方導覽列 Create ▾（建立）→ Web Authoring（網頁編寫，有的版本叫 Create a Viz），進入網頁編寫畫面。右上頭像選單只有 My Profile／Settings／Sign Out，沒有這個入口。
 3. Connect to Data → Upload from computer → 選 `ncku_dashboard.xlsx`。
 4. 把「各校年度摘要」拖到畫布。
 5. 欄位型別檢查：
