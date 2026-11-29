@@ -74,12 +74,13 @@
    - 每張圖點選後右上 ▾ → Fit → Entire View，避免出現捲軸、長條被切掉。
    - 右側欄只留學年度篩選器和學制趨勢圖例；「是否成大」圖例刪掉（成大已用藍色標出），再拖窄右側欄。
    - 兩個學年度篩選器：右鍵其中一個 → Apply to Worksheets → Selected，勾「學科領域」；能套用就刪掉另一個，不能就把兩個都改標題註明作用範圍。
-4. 加互動（加分）：Dashboard → Actions → Add Action → Highlight，來源「研究型大學比較」，滑過學校時其他圖同步亮起。
+5. 互動：原規劃的 Highlight 動作不做。其他 3 張圖都只篩成大，滑過別校不會有東西亮起，做了沒有效果。
 
 ## 7. 發布
-1. 右上 Publish As（發布為），名稱「成大校務公開資料儀表板」。
-2. 發布後在 Tableau Public 頁面確認 Show Viz on Profile 是開啟的。
-3. 複製網址，貼到 README 和履歷。
+1. 發布前：儀表板分頁改名「成大校務儀表板」；把它拖到分頁列最前面；右鍵儀表板分頁 → Hide All Sheets，只留儀表板；停在儀表板分頁再發布。
+2. 右上 Publish（第一次用 Publish As），名稱「成大校務公開資料儀表板」。
+3. 發布後在 Tableau Public 頁面確認 Show Viz on Profile 是開啟的。
+4. 複製網址，貼到 README 和履歷。
 
 ## 常見卡點
 - 中文欄位亂碼：xlsx 不會；若改上傳 CSV，本專案輸出的是 `utf-8-sig`，正常可讀。
