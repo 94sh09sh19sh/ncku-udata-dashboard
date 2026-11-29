@@ -75,3 +75,5 @@
 - 中文欄位亂碼：xlsx 不會；若改上傳 CSV，本專案輸出的是 `utf-8-sig`，正常可讀。
 - 篩選器無法同時作用在兩個資料來源：兩個來源都有「學年度」欄，在 Data → Edit Blend Relationships 確認用「學年度」對應；網頁版不行的話，兩張圖各放一個篩選器。
 - 研究生占比顯示成 0.48：Format 改成 Percentage。
+- 頁面重新整理後跳「Missing file … FAKEPATH-…」、資料來源出現紅色驚嘆號：未發布前，上傳的檔案不會留在伺服器。按 Yes，再選一次 `ncku_dashboard.xlsx`；兩個資料來源都有驚嘆號的話，各換一次。
+- 防止白做：做完 1–2 張工作表就先 Publish As 一次，之後每做完一段就再發布一次。沒完成前可以到該 viz 頁面把 Show Viz on Profile 關掉。
