@@ -27,9 +27,10 @@
 - 研究生占比：右鍵 Format → Number → Percentage，小數 1 位。
 
 ## 2. 學制趨勢（工作表名「學制趨勢」）
-- Filters：是否成大＝True。
-- Columns：學年度（連續）。
-- Rows：Measure Values；Measure Names 篩選只留「大學部及專科學生數」「研究生數」。
+- 開新工作表：最下方分頁列，在現有分頁右邊的第一個小圖示（New Worksheet）；按兩下分頁改名。
+- Filters：是否成大＝True（新工作表不會沿用前一張的篩選器，要重拖）。
+- Columns：學年度，拖上去後右鍵膠囊 → Continuous（變綠色）。
+- Rows：先拖「大學部及專科學生數」，再把「研究生數」拖到圖左邊的 Y 軸上（出現雙尺規圖示才放開），Tableau 會自動換成 Measure Values，只含這兩個欄位。
 - Color：Measure Names。
 - Marks 選 Line，開啟 Label → Line Ends，只標最後一點。
 
