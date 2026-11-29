@@ -2,7 +2,7 @@
 
 把教育部統計處 103–113 學年的大專校院公開資料（學生數、科系別學生數、畢業生、專任教師），用 Python 清成 Tableau 好用的整齊資料，再做成比較成大與 7 所研究型大學的儀表板。
 
-- Tableau Public 儀表板：（發布後補上連結）
+- Tableau Public 儀表板：<https://public.tableau.com/app/profile/sheng.hsiang.huang/viz/_17959224695960/sheet0>
 - 資料來源：[教育部統計處 大專校院校別／科系別資料](https://depart.moe.edu.tw/ED4500/)，`https://stats.moe.gov.tw/files/detail/{學年度}/{學年度}_{資料集}.csv`
 
 ![預覽](docs/preview.png)
