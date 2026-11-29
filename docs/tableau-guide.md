@@ -80,7 +80,7 @@
 ## 7. 發布
 1. 發布前：儀表板分頁改名「成大校務儀表板」；把它拖到分頁列最前面；右鍵儀表板分頁 → Hide All Sheets，只留儀表板；停在儀表板分頁再發布。
 2. 右上 Publish（第一次用 Publish As），名稱「成大校務公開資料儀表板」。
-3. 發布後在 Tableau Public 頁面確認 Show Viz on Profile 是開啟的。
+3. 確認公開：右上頭像 → My Profile，作品卡片有出現就代表公開（預設就是公開，新版介面不一定有 Show Viz on Profile 開關）。
 4. 複製網址，貼到 README 和履歷。
 
 ## 常見卡點
