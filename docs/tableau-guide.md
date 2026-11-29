@@ -35,10 +35,10 @@
 - Marks 選 Line，開啟 Label → Line Ends，只標最後一點。
 
 ## 3. 學生與教師指數（工作表名「學生與教師指數」）
-- Filters：是否成大＝True。
-- Columns：學年度（連續）；Rows：Measure Values，Measure Names 只留「學生數」「專任教師數」。不要用 Dual Axis（兩個 Y 軸容易誤導）。
-- 在 Measure Values 上右鍵 → Quick Table Calculation → Percent Difference（差異百分比），再 Edit Table Calculation 設定 Relative to：First。
-- 加 Reference Line：常數 0，虛線。
+- 最快：右鍵「學制趨勢」分頁 → Duplicate，改名「學生與教師指數」，篩選、軸、顏色、線尾標籤都會一起複製。
+- Filters 的 Measure Names → Edit Filter，改成只勾「學生數」「專任教師數」。不要用 Dual Axis（兩個 Y 軸容易誤導）。
+- 在 Marks 下方「Measure Values」區的每個 SUM 膠囊上右鍵 → Quick Table Calculation → Percent Difference（差異百分比）；再右鍵 → Edit Table Calculation，Compute Using 選 Table (across)，Relative to 選 First。兩個膠囊都要做。
+- 加 Reference Line：左上切到 Analytics 分頁，把 Reference Line 拖到圖上、放進 Table；Value 選 Constant 填 0，Label 選 None，線型改虛線。
 - 標題：「學生變多、專任教師變少（相對 103 學年）」。
 
 ## 4. 研究型大學比較（工作表名「研究型大學比較」）
